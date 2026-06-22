@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Opportunity {
+  id          String   @id @default(cuid())
+  agent       String   // gumroad_product | reddit_opportunity
+  title       String
+  source      String
+  sourceUrl   String?
+  summary     String
+  action      String
+  estValueCents Int    @default(0)
+  payload     String   // JSON blob with agent-specific data (draft copy, product spec, etc.)
+  status      String   @default("pending") // pending | approved | rejected | executing | completed | failed
+  resultNote  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AgentRun {
+  id        String    @id @default(cuid())
+  agent     String    // gumroad_product | reddit_opportunity
+  startedAt DateTime  @default(now())
+  finishedAt DateTime?
+  status    String    @default("running") // running | success | error
+  found     Int       @default(0)
+  error     String?
+}
+
+model Earning {
+  id            String   @id @default(cuid())
+  opportunityId String?
+  source        String
+  amountCents   Int
+  currency      String   @default("usd")
+  stripePaymentId String?
+  createdAt     DateTime @default(now())
+}
