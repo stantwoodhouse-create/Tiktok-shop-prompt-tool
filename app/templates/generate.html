@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Generate Site{% endblock %}
+{% block content %}
+
+{% set prefill = leads | selectattr("id", "equalto", request.args.get('lead_id', 0)|int) | list %}
+{% set prefill = prefill[0] if prefill else none %}
+
+<section class="panel">
+  <h2>Generate &amp; Deploy a Website</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  {% if result %}
+  <div class="result-box">
+    <p><strong>Generated:</strong> {{ result.slug }} ({{ result.site_dir }})</p>
+    {% if result.preview_url %}
+      <p><strong>Live preview:</strong> <a href="{{ result.preview_url }}" target="_blank">{{ result.preview_url }}</a></p>
+    {% elif result.deploy_error %}
+      <p class="error">Vercel deploy failed: {{ result.deploy_error }}. The site was still generated locally at {{ result.site_dir }}.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <form method="post">
+    <input type="hidden" name="lead_id" value="{{ prefill.id if prefill else '' }}">
+    <label>Business name
+      <input type="text" name="business_name" required value="{{ prefill.name if prefill else '' }}">
+    </label>
+    <label>Trade
+      <select name="trade">
+        {% for trade in trades %}
+        <option value="{{ trade }}" {% if prefill and prefill.trade == trade %}selected{% endif %}>{{ trade }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Location
+      <input type="text" name="location" value="{{ prefill.location if prefill else '' }}">
+    </label>
+    <label>Phone
+      <input type="text" name="phone" value="{{ prefill.phone if prefill else '' }}">
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ prefill.email if prefill else '' }}">
+    </label>
+    <button class="btn" type="submit">Generate &amp; Deploy</button>
+  </form>
+</section>
+
+{% endblock %}

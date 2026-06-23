@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}Outreach Tool{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="brand" href="{{ url_for('main.dashboard') }}">Web Design Outreach</a>
+    <nav>
+      <a href="{{ url_for('main.dashboard') }}">Dashboard / CRM</a>
+      <a href="{{ url_for('main.import_leads') }}">Import Leads</a>
+      <a href="{{ url_for('main.generate') }}">Generate Site</a>
+    </nav>
+  </div>
+</header>
+<main class="app-main">
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

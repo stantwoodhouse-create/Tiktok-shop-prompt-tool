@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Import Leads{% endblock %}
+{% block content %}
+
+<section class="panel">
+  <h2>Bulk Import Facebook Profiles</h2>
+  <p>Paste one business per line, in the format:</p>
+  <pre class="hint">Business Name | trade | location | facebook_link</pre>
+  <p>Only the name is required. Valid trades: pressure_washing, landscaping, cleaning, plumbing, electrician, other.</p>
+
+  <form method="post">
+    <label>Default trade (used when a line omits one)
+      <select name="default_trade">
+        {% for trade in trades %}
+        <option value="{{ trade }}">{{ trade }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Businesses
+      <textarea name="bulk_text" rows="14" placeholder="Joe's Pressure Washing | pressure_washing | Leeds | https://facebook.com/joespw"></textarea>
+    </label>
+    <button class="btn" type="submit">Import</button>
+  </form>
+</section>
+
+{% endblock %}

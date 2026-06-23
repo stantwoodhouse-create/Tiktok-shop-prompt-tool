@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ business_name }} | {{ trade_label }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">{{ business_name }}</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="tel:{{ phone }}">{{ phone }}</a>
+  </div>
+</header>
+
+<section class="hero" style="background-image: url('{{ photos[0] }}');">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <h1>{{ headline }}</h1>
+    <p>{{ tagline }}</p>
+    <a class="btn btn-primary btn-lg" href="#contact">Get a Free Quote</a>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="grid grid-3">
+      {% for service in services %}
+      <div class="card">
+        <img src="{{ photos[loop.index0 % photos|length] }}" alt="{{ service }}">
+        <h3>{{ service }}</h3>
+        <p>Reliable, fully-insured {{ trade_label|lower }} for homes and businesses in {{ location }}.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section section-alt">
+  <div class="container grid grid-2 align-center">
+    <img class="about-photo" src="{{ photos[1] }}" alt="{{ business_name }}">
+    <div>
+      <h2>About {{ business_name }}</h2>
+      <p>{{ about_text }}</p>
+      <ul class="checklist">
+        <li>Local to {{ location }}</li>
+        <li>Friendly, professional service</li>
+        <li>Fast response times</li>
+        <li>Fully insured</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonial-section" style="background-image: url('{{ photos[2] }}');">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <blockquote>"{{ business_name }} did a fantastic job - highly recommend to anyone in {{ location }}."</blockquote>
+    <p class="quote-attr">— A happy customer</p>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container grid grid-2">
+    <div>
+      <h2>Get In Touch</h2>
+      <p>Contact {{ business_name }} for a free, no-obligation quote.</p>
+      <p><strong>Phone:</strong> {{ phone }}</p>
+      <p><strong>Email:</strong> {{ email }}</p>
+      <p><strong>Area covered:</strong> {{ location }}</p>
+    </div>
+    <form class="contact-form" action="#" method="post" onsubmit="alert('Thanks! We will be in touch shortly.'); return false;">
+      <label>Name<input type="text" name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Phone<input type="tel" name="phone"></label>
+      <label>Message<textarea name="message" rows="4"></textarea></label>
+      <button class="btn btn-primary" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {{ year }} {{ business_name }}. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

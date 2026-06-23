@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Today's No-Website Leads ({{ todays_no_website|length }}/20)</h2>
+    <form action="{{ url_for('main.check_all_websites') }}" method="post">
+      <button class="btn" type="submit">Re-check all unchecked leads against Google</button>
+    </form>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Trade</th><th>Location</th><th>Facebook</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for lead in todays_no_website %}
+      <tr>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.trade }}</td>
+        <td>{{ lead.location }}</td>
+        <td>{% if lead.facebook_link %}<a href="{{ lead.facebook_link }}" target="_blank">Profile</a>{% endif %}</td>
+        <td><a class="btn btn-sm" href="{{ url_for('main.generate') }}?lead_id={{ lead.id }}">Generate Site</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No confirmed no-website leads yet. Import leads, then run the Google check.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>CRM — All Leads</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th><th>Trade</th><th>Website?</th><th>Status</th>
+        <th>Preview</th><th>Deposit Link</th><th>Completion Link</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lead in all_leads %}
+      <tr>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.trade }}</td>
+        <td>
+          {% if lead.website_checked %}
+            {{ "Yes" if lead.has_website else "No" }}
+          {% else %}
+            <form action="{{ url_for('main.check_website', lead_id=lead.id) }}" method="post" class="inline-form">
+              <button class="btn btn-sm" type="submit">Check</button>
+            </form>
+          {% endif %}
+        </td>
+        <td>
+          <form action="{{ url_for('main.update_status', lead_id=lead.id) }}" method="post" class="inline-form">
+            <select name="status" onchange="this.form.submit()">
+              {% for status in statuses %}
+              <option value="{{ status }}" {% if status == lead.crm_status %}selected{% endif %}>{{ status }}</option>
+              {% endfor %}
+            </select>
+          </form>
+        </td>
+        <td>{% if lead.preview_url %}<a href="{{ lead.preview_url }}" target="_blank">Preview</a>{% endif %}</td>
+        <td>{% if lead.deposit_payment_link %}<a href="{{ lead.deposit_payment_link }}" target="_blank">Pay deposit</a>{% endif %}</td>
+        <td>{% if lead.completion_payment_link %}<a href="{{ lead.completion_payment_link }}" target="_blank">Pay completion</a>{% endif %}</td>
+        <td>
+          {% if not lead.deposit_payment_link %}
+          <form action="{{ url_for('main.create_payment_links', lead_id=lead.id) }}" method="post" class="inline-form">
+            <button class="btn btn-sm" type="submit">Create Stripe links</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8">No leads yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% endblock %}

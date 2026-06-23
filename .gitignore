@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.env
+leads.db
+generated_sites/*
+!generated_sites/.gitkeep

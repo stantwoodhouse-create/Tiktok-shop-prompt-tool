@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #f4f5f7; color: #1c1f26; }
+
+.app-header { background: #1c1f26; color: #fff; }
+.app-header-inner { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; }
+.app-header nav a { color: #cfd3da; margin-left: 20px; text-decoration: none; font-size: 0.9rem; }
+.app-header nav a:hover { color: #fff; }
+
+.app-main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+.panel { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+
+.btn { background: #1d6f42; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+.btn-sm { padding: 4px 10px; font-size: 0.8rem; }
+.inline-form { display: inline; }
+
+form label { display: block; margin-bottom: 14px; font-weight: 600; font-size: 0.9rem; }
+form input, form select, form textarea { display: block; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+
+.error { color: #c0392b; font-weight: 600; }
+.hint { background: #f0f1f3; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; }
+.result-box { background: #eef7f0; border: 1px solid #cde6d4; padding: 14px; border-radius: 8px; margin-bottom: 16px; }
